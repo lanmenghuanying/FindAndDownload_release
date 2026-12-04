@@ -1,0 +1,350 @@
+/*
+ * FindAndDownload 外部皮肤文件（独立于程序，可用任意文本编辑器修改）
+ * 加载位置：main.cpp -> QApplication::setStyleSheet()
+ */
+
+QWidget {
+    background: #1e2430;
+    color: #dfe6f2;
+    font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 13px;
+}
+
+QMainWindow::separator {
+    width: 4px;
+    height: 4px;
+    background: #34405a;
+}
+
+/* ---------- 自定义标题栏 ---------- */
+TitleBarWidget {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #293752, stop:0.5 #222c40, stop:1 #1b2434);
+    border-bottom: 1px solid #6ba6e0;
+}
+TitleBarWidget QLabel#titleLabel {
+    color: #f0f6ff;
+    font-weight: bold;
+    font-size: 14px;
+    padding-left: 10px;
+    background: transparent;
+}
+TitleBarWidget QToolButton#titleButton,
+TitleBarWidget QToolButton#closeButton {
+    background: transparent;
+    border: 0;
+    border-radius: 3px;
+    padding: 2px;
+    width: 26px;
+    height: 24px;
+}
+TitleBarWidget QToolButton#titleButton:hover {
+    background: #3a6ea5;
+}
+TitleBarWidget QToolButton#closeButton:hover {
+    background: #c42b1c;
+}
+
+/* ---------- 菜单栏 ---------- */
+QMenuBar {
+    background: #222a3a;
+    color: #dfe6f2;
+    border-bottom: 1px solid #39476b;
+}
+QMenuBar::item {
+    background: transparent;
+    padding: 5px 12px;
+}
+QMenuBar::item:selected {
+    background: #3a6ea5;
+    border-radius: 4px;
+}
+QMenu {
+    background: #283144;
+    border: 1px solid #46557a;
+    color: #dfe6f2;
+}
+QMenu::item {
+    padding: 5px 26px 5px 20px;
+}
+QMenu::item:selected {
+    background: #3a6ea5;
+}
+QMenu::separator {
+    height: 1px;
+    background: #46557a;
+    margin: 3px 6px;
+}
+
+/* ---------- 工具栏 ---------- */
+QToolBar {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #2b354a, stop:1 #222a3a);
+    border-bottom: 1px solid #39476b;
+    spacing: 4px;
+    padding: 4px;
+}
+QToolButton {
+    background: #34405a;
+    border: 1px solid #46557a;
+    border-radius: 4px;
+    padding: 4px 8px;
+    color: #e8eef8;
+}
+QToolButton:hover {
+    background: #3f7ab8;
+    border-color: #6ba6e0;
+}
+QToolButton:pressed {
+    background: #2f5d8c;
+}
+
+/* ---------- 输入控件 ---------- */
+QLineEdit, QSpinBox, QComboBox, QKeySequenceEdit {
+    background: #141a26;
+    border: 1px solid #46557a;
+    border-radius: 4px;
+    padding: 5px 6px;
+    color: #e8eef8;
+    selection-background-color: #3a6ea5;
+}
+QLineEdit:focus, QSpinBox:focus, QComboBox:focus {
+    border-color: #6ba6e0;
+}
+QComboBox QAbstractItemView {
+    background: #283144;
+    border: 1px solid #46557a;
+    selection-background-color: #3a6ea5;
+}
+QCheckBox {
+    spacing: 6px;
+}
+QCheckBox::indicator {
+    width: 14px;
+    height: 14px;
+    border: 1px solid #6ba6e0;
+    border-radius: 3px;
+    background: #141a26;
+}
+QCheckBox::indicator:checked {
+    background: #3a6ea5;
+}
+
+/* ---------- 按钮 ---------- */
+QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #3a6ea5, stop:1 #2f5d8c);
+    border: 1px solid #6ba6e0;
+    border-radius: 5px;
+    color: #ffffff;
+    padding: 6px 14px;
+    min-height: 18px;
+}
+QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #4a82bd, stop:1 #3a6ea5);
+}
+QPushButton:pressed {
+    background: #274a72;
+}
+QPushButton:disabled {
+    background: #3a4152;
+    border-color: #4b5568;
+    color: #8b94a6;
+}
+
+/* ---------- 分组框 / 标签 ---------- */
+QGroupBox {
+    border: 1px solid #46557a;
+    border-radius: 6px;
+    margin-top: 14px;
+    padding: 8px;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    left: 12px;
+    padding: 0 4px;
+    color: #8fc0f0;
+    font-weight: bold;
+}
+QLabel {
+    color: #dfe6f2;
+}
+
+/* ---------- 表格 / 列表 ---------- */
+QTableView, QTableWidget, QListWidget, QTreeWidget {
+    background: #161d2a;
+    alternate-background-color: #1b2332;
+    border: 1px solid #39476b;
+    border-radius: 4px;
+    gridline-color: #2b354a;
+    selection-background-color: #2f5d8c;
+    selection-color: #ffffff;
+}
+/* QTableView 的条目由委托绘制，必须显式指定 item 背景，否则交替行会用默认浅色（白色） */
+QTableView::item {
+    background: #2b3038;
+    color: #dfe6f2;
+    border-bottom: 1px solid #222834;
+    padding: 2px 4px;
+}
+QTableView::item:alternate {
+    background: #252a32;
+}
+QTableView::item:selected,
+QTableView::item:selected:alternate {
+    background: #2f5d8c;
+    color: #ffffff;
+}
+QTableView::item:disabled {
+    color: #8b94a6;
+}
+QHeaderView::section {
+    background: #2b354a;
+    color: #cfdcf0;
+    border: 0;
+    border-right: 1px solid #46557a;
+    border-bottom: 1px solid #6ba6e0;
+    padding: 5px;
+    font-weight: bold;
+}
+/* 表格左上角的选择框：与表头连成一体，并加上高亮渐变 */
+QTableWidget QTableCornerButton::section,
+QTableView QTableCornerButton::section {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                                stop:0 #3c567c, stop:1 #25324a);
+    border: 0;
+    border-right: 1px solid #6ba6e0;
+    border-bottom: 2px solid #6ba6e0;
+    border-top-left-radius: 4px;
+}
+QTableWidget QTableCornerButton::section:hover,
+QTableView QTableCornerButton::section:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                                stop:0 #4f7fb8, stop:1 #33527a);
+}
+QListWidget::item {
+    border-bottom: 1px solid #2b354a;
+    padding: 2px;
+}
+
+/* ---------- 进度条 ---------- */
+QProgressBar {
+    background: #101621;
+    border: 1px solid #46557a;
+    border-radius: 5px;
+    text-align: center;
+    color: #e8eef8;
+    min-height: 16px;
+}
+QProgressBar::chunk {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #2f8f5b, stop:1 #55c98a);
+    border-radius: 4px;
+}
+
+/* ---------- 状态栏 ---------- */
+QStatusBar {
+    background: #222a3a;
+    border-top: 1px solid #39476b;
+    color: #a9c4e6;
+}
+QStatusBar QLabel {
+    color: #a9c4e6;
+}
+
+/* ---------- 日志面板 / 滚动区域 ---------- */
+QDockWidget {
+    background: #1e2430;
+    border: 1px solid #39476b;
+}
+QDockWidget::title {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #2b354a, stop:1 #222a3a);
+    padding: 4px 8px;
+    color: #8fc0f0;
+    font-weight: bold;
+}
+QPlainTextEdit, QTextEdit {
+    background: #141a26;
+    border: 1px solid #46557a;
+    border-radius: 4px;
+    color: #c8d6ea;
+    selection-background-color: #3a6ea5;
+}
+QScrollArea {
+    background: #1e2430;
+    border: 0;
+}
+
+/* ---------- 选项卡（设置窗口等） ---------- */
+QTabWidget::pane {
+    border: 1px solid #46557a;
+    border-radius: 4px;
+    background: #1b2332;
+    top: -1px;
+}
+QTabBar::tab {
+    background: #283144;
+    color: #a9c4e6;
+    border: 1px solid #46557a;
+    border-bottom: none;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    padding: 7px 18px;
+    margin-right: 2px;
+}
+QTabBar::tab:selected {
+    background: #344d70;
+    color: #ffffff;
+    border-color: #6ba6e0;
+    font-weight: bold;
+}
+QTabBar::tab:hover:!selected {
+    background: #33415c;
+    color: #dfe6f2;
+}
+
+/* ---------- 对话框 / 提示框 ---------- */
+QDialog {
+    background: #1e2430;
+}
+QMessageBox {
+    background: #1e2430;
+}
+QToolTip {
+    background: #2f5d8c;
+    color: #ffffff;
+    border: 1px solid #6ba6e0;
+    border-radius: 4px;
+    padding: 4px 8px;
+}
+
+/* ---------- 滚动条 ---------- */
+QScrollBar:vertical {
+    background: #141a26;
+    width: 12px;
+    margin: 0;
+}
+QScrollBar::handle:vertical {
+    background: #46557a;
+    border-radius: 5px;
+    min-height: 24px;
+}
+QScrollBar::handle:vertical:hover {
+    background: #6ba6e0;
+}
+QScrollBar:horizontal {
+    background: #141a26;
+    height: 12px;
+}
+QScrollBar::handle:horizontal {
+    background: #46557a;
+    border-radius: 5px;
+    min-width: 24px;
+}
+QScrollBar::add-line, QScrollBar::sub-line {
+    width: 0;
+    height: 0;
+}
